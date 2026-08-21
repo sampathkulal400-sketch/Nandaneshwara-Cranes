@@ -11,7 +11,7 @@ export default function Footer() {
     }}
     className="md:pb-12">
       <div style={{
-        maxWidth: 1120, margin: '0 auto',
+        maxWidth: 1400, margin: '0 auto',
         display: 'flex', flexWrap: 'wrap',
         alignItems: 'center', justifyContent: 'space-between',
         gap: '1.5rem',

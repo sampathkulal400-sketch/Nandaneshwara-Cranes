@@ -13,7 +13,7 @@ export default function Fleet() {
 
   return (
     <section id="fleet" className="sp" style={{ backgroundColor: '#FFFFFF', color: '#0F172A' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+      <div style={{ maxWidth: 1400, margin: '0 auto' }}>
         
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>

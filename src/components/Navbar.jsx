@@ -21,8 +21,8 @@ export default function Navbar() {
       borderBottom: '1px solid #E5E7EB',
     }}>
       <div style={{
-        maxWidth: 1200, margin: '0 auto',
-        padding: '0.85rem 1.25rem',
+        maxWidth: 1400, margin: '0 auto',
+        padding: '0.85rem 1.5rem',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
         {/* Brand Logo */}

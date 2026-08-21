@@ -48,7 +48,8 @@ export default function Video() {
         padding: '0 1rem',
       }}>
         <div style={{
-          maxWidth: 620,
+          maxWidth: 800,
+          width: '100%',
           borderRadius: 16,
           overflow: 'hidden',
           border: '1px solid #E5E7EB',

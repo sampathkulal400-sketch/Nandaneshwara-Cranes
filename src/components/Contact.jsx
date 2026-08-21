@@ -39,7 +39,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="sp" style={{ backgroundColor: '#FFFFFF', color: '#0F172A' }}>
-      <div style={{ maxWidth: 1120, margin: '0 auto' }}>
+      <div style={{ maxWidth: 1400, margin: '0 auto' }}>
 
         <div className="reveal" style={{ marginBottom: '3rem' }}>
           <span style={{

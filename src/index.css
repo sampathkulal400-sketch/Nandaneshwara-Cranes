@@ -111,8 +111,10 @@ img { max-width: 100%; display: block; }
 
 /* ── Section Padding ── */
 .sp { padding: 4rem 1.25rem; }
-@media (min-width: 768px) { .sp { padding: 6rem 5vw; } }
-@media (min-width: 1024px) { .sp { padding: 7rem 8vw; } }
+@media (min-width: 768px) { .sp { padding: 5rem 3vw; } }
+@media (min-width: 1024px) { .sp { padding: 6.5rem 4vw; } }
+@media (min-width: 1440px) { .sp { padding: 7.5rem 5vw; } }
+
 
 /* ── Scroll reveal ── */
 .reveal {

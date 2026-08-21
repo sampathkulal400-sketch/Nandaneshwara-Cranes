@@ -33,7 +33,7 @@ export default function Services() {
 
   return (
     <section id="services" className="sp" style={{ backgroundColor: '#FFFFFF', color: '#0F172A' }}>
-      <div style={{ maxWidth: 1120, margin: '0 auto' }}>
+      <div style={{ maxWidth: 1400, margin: '0 auto' }}>
 
         <div className="reveal" style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
           <span style={{
