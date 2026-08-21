@@ -7,41 +7,54 @@ export default function Services() {
     {
       title: t('s1_t'),
       desc: t('s1_d'),
+      tag: 'Construction'
     },
     {
       title: t('s2_t'),
       desc: t('s2_d'),
+      tag: 'Industrial'
     },
     {
       title: t('s3_t'),
       desc: t('s3_d'),
+      tag: 'Logistics'
     },
     {
       title: t('s4_t'),
       desc: t('s4_d'),
+      tag: 'Shifting'
     },
     {
       title: t('s5_t'),
       desc: t('s5_d'),
+      tag: '24/7 Dispatch'
     },
   ]
 
   return (
-    <section id="services" className="sp" style={{ background: '#0d1018' }}>
-      <div style={{ maxWidth: 1080, margin: '0 auto' }}>
+    <section id="services" className="sp" style={{ backgroundColor: '#FFFFFF', color: '#0F172A' }}>
+      <div style={{ maxWidth: 1120, margin: '0 auto' }}>
 
-        <div className="reveal" style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <p className="sec-label" style={{ margin: '0 auto 1rem' }}>{t('serv_label')}</p>
-          <h2 className="font-display" style={{
-            color: '#fff', fontWeight: 900,
-            fontSize: 'clamp(1.7rem, 6vw, 2.4rem)', lineHeight: 1.1,
-            marginBottom: '1rem',
+        <div className="reveal" style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+          <span style={{
+            fontSize: '0.78rem', fontWeight: 600,
+            letterSpacing: '0.12em', textTransform: 'uppercase',
+            color: '#64748B', marginBottom: '0.75rem', display: 'block'
           }}>
-            {t('serv_title_1')}<span className="gold-text">{t('serv_title_2')}</span>
+            {t('serv_label')}
+          </span>
+
+          <h2 style={{
+            color: '#0F172A', fontWeight: 800,
+            fontSize: 'clamp(1.75rem, 4vw, 2.6rem)', lineHeight: 1.2,
+            marginBottom: '1rem', letterSpacing: '-0.02em'
+          }}>
+            {t('serv_title_1')} {t('serv_title_2')}
           </h2>
+          
           <p style={{
-            color: '#94a3b8', maxWidth: 500, margin: '0 auto', fontSize: '0.95rem',
-            lineHeight: 1.6,
+            color: '#4B5563', maxWidth: 540, margin: '0 auto', fontSize: '1.025rem',
+            lineHeight: 1.7, fontWeight: 400
           }}>
             {t('serv_desc')}
           </p>
@@ -49,39 +62,45 @@ export default function Services() {
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-          gap: '.9rem',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '1.25rem',
         }}>
           {SERVICES.map((s, i) => (
             <div key={i} className={`reveal d${(i % 3) + 1}`}
               style={{
-                background: '#131720',
-                border: '1px solid rgba(240,165,0,.1)',
-                borderRadius: 14, padding: '1.3rem',
+                backgroundColor: '#F8FAFC',
+                border: '1px solid #E5E7EB',
+                borderRadius: 12, padding: '1.6rem',
                 cursor: 'default',
-                transition: 'transform .28s ease, border-color .28s ease, box-shadow .28s ease',
+                transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+                display: 'flex', flexDirection: 'column', justifyContent: 'space-between'
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.transform = 'translateY(-4px)'
-                e.currentTarget.style.borderColor = 'rgba(240,165,0,.35)'
-                e.currentTarget.style.boxShadow = '0 12px 36px rgba(0,0,0,.45)'
+                e.currentTarget.style.borderColor = '#CBD5E1'
+                e.currentTarget.style.boxShadow = '0 4px 12px rgba(15,23,42,0.05)'
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.transform = 'none'
-                e.currentTarget.style.borderColor = 'rgba(240,165,0,.1)'
+                e.currentTarget.style.borderColor = '#E5E7EB'
                 e.currentTarget.style.boxShadow = 'none'
               }}
             >
-              <div style={{
-                width: 30, height: 3,
-                background: 'linear-gradient(90deg,#f0a500,#ffc840)',
-                borderRadius: 2, marginBottom: '1rem',
-              }} />
-              <h3 className="font-display" style={{
-                color: '#fff', fontWeight: 700,
-                fontSize: '1rem', marginBottom: 6,
-              }}>{s.title}</h3>
-              <p style={{ color: '#6b7585', fontSize: '.85rem', lineHeight: 1.7 }}>{s.desc}</p>
+              <div>
+                <span style={{
+                  display: 'inline-block',
+                  fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.05em',
+                  color: '#475569', backgroundColor: '#E2E8F0',
+                  padding: '3px 10px', borderRadius: 4, marginBottom: '1rem',
+                  textTransform: 'uppercase'
+                }}>
+                  {s.tag}
+                </span>
+                <h3 style={{
+                  color: '#0F172A', fontWeight: 700,
+                  fontSize: '1.1rem', marginBottom: '0.5rem',
+                  lineHeight: 1.35
+                }}>{s.title}</h3>
+                <p style={{ color: '#4B5563', fontSize: '0.925rem', lineHeight: 1.65 }}>{s.desc}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -90,3 +109,5 @@ export default function Services() {
     </section>
   )
 }
+
+

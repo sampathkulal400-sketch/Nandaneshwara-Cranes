@@ -5,19 +5,16 @@ export default function SplashScreen() {
   const [fading, setFading] = useState(false)
 
   useEffect(() => {
-    // Prevent scrolling while splash is active
     document.body.style.overflow = 'hidden'
     
-    // Start fade out after 2.4s
     const fadeTimer = setTimeout(() => {
       setFading(true)
       document.body.style.overflow = ''
-    }, 2400)
+    }, 1800)
 
-    // Remove from DOM after fade completes
     const removeTimer = setTimeout(() => {
       setVisible(false)
-    }, 3000)
+    }, 2400)
 
     return () => {
       clearTimeout(fadeTimer)
@@ -31,62 +28,61 @@ export default function SplashScreen() {
   return (
     <div style={{
       position: 'fixed', inset: 0, zIndex: 99999,
-      background: '#07090e',
+      backgroundColor: '#FFFFFF',
       display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center',
       opacity: fading ? 0 : 1,
       visibility: fading ? 'hidden' : 'visible',
-      transition: 'opacity 0.6s ease, visibility 0.6s ease',
+      transition: 'opacity 0.5s ease, visibility 0.5s ease',
     }}>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.25rem', textAlign: 'center' }}>
         
-        {/* Main Title - Premium Cinematic */}
-        <div style={{ textAlign: 'center' }}>
-          <h1 className="font-display" style={{
-            color: '#fff',
-            fontSize: 'clamp(2.5rem, 10vw, 5.5rem)',
-            fontWeight: 900, margin: 0, letterSpacing: '2px',
-            textTransform: 'uppercase',
-            animation: 'fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        {/* Main Title */}
+        <div>
+          <h1 style={{
+            color: '#0F172A',
+            fontSize: 'clamp(2.2rem, 7vw, 4rem)',
+            fontWeight: 800, margin: 0, letterSpacing: '-0.025em',
+            animation: 'fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
             opacity: 0,
-            textShadow: '0 4px 20px rgba(255,255,255,0.1)'
           }}>
-            S.N <span style={{ color: '#f0a500', textShadow: '0 4px 30px rgba(240,165,0,0.4)' }}>CRANE</span>
+            S.N Crane Service
           </h1>
 
-          <h2 className="font-display" style={{
-            color: '#fff', fontSize: 'clamp(1.5rem, 6vw, 3.2rem)',
-            fontWeight: 800, margin: '-0.4rem 0 0 0', letterSpacing: '8px',
+          <h2 style={{
+            color: '#64748B', fontSize: 'clamp(1rem, 3vw, 1.5rem)',
+            fontWeight: 600, margin: '0.4rem 0 0 0', letterSpacing: '0.04em',
             textTransform: 'uppercase',
-            animation: 'fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-            animationDelay: '0.15s',
+            animation: 'fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            animationDelay: '0.12s',
             opacity: 0,
-            textShadow: '0 4px 20px rgba(255,255,255,0.1)'
           }}>
-            SERVICE
+            Puttur
           </h2>
         </div>
 
-        {/* Location Badge - Premium Minimalist */}
+        {/* Location Badge */}
         <div style={{
-          background: 'linear-gradient(90deg, transparent, rgba(240,165,0,0.15), transparent)',
-          padding: '6px 50px',
-          borderTop: '1px solid rgba(240,165,0,0.4)',
-          borderBottom: '1px solid rgba(240,165,0,0.4)',
-          animation: 'fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-          animationDelay: '0.3s',
+          backgroundColor: '#F1F5F9',
+          border: '1px solid #E2E8F0',
+          borderRadius: 9999,
+          padding: '6px 20px',
+          animation: 'fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          animationDelay: '0.24s',
           opacity: 0
         }}>
           <p style={{
-            color: '#f0a500', fontSize: 'clamp(0.85rem, 3.5vw, 1.2rem)',
-            fontWeight: 700, margin: 0, letterSpacing: '14px',
+            color: '#334155', fontSize: '0.8rem',
+            fontWeight: 600, margin: 0, letterSpacing: '0.08em',
             textTransform: 'uppercase',
-            marginRight: '-14px' /* Compensate for last letter tracking */
           }}>
-            PUTTUR
+            24/7 Crane Hire &amp; Recovery
           </p>
         </div>
+
       </div>
     </div>
   )
 }
+
+

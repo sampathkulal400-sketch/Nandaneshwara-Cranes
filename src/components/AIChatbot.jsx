@@ -60,7 +60,6 @@ export default function AIChatbot() {
   const bottomRef = useRef(null)
   const textareaRef = useRef(null)
 
-  // Update greeting when language changes if no other messages exist
   useEffect(() => {
     if (messages.length === 1 && messages[0].sender === 'ai') {
       setMessages([{ sender: 'ai', text: lang === 'kn' ? 'ನಮಸ್ಕಾರ! ನಾನು ಎಸ್.ಎನ್ ಕ್ರೇನ್ ಸಹಾಯಕ. ನಾನೇನು ಸಹಾಯ ಮಾಡಬಹುದು?' : 'Hello! I am the S.N Crane Assistant. How can I help you today?' }])
@@ -115,13 +114,11 @@ export default function AIChatbot() {
     setInp('')
     if (textareaRef.current) textareaRef.current.style.height = '22px'
 
-    // Smarter AI logic with keywords
     setTimeout(() => {
       const lower = userText.toLowerCase()
       let found = false
       
       for (const entry of KNOWLEDGE_BASE) {
-        // If any keyword is found within the user's message
         if (entry.keywords.some(kw => lower.includes(kw))) {
           setMessages(prev => [...prev, { sender: 'ai', text: entry[lang] }])
           found = true
@@ -135,7 +132,7 @@ export default function AIChatbot() {
           : "I can help with prices, areas, or our cranes. For specific details, please tap the 'Call Now' button to speak with us directly!"
         setMessages(prev => [...prev, { sender: 'ai', text: fallback }])
       }
-    }, 1000)
+    }, 800)
   }
 
   return (
@@ -143,40 +140,43 @@ export default function AIChatbot() {
       {open && (
         <div style={{
           position: 'absolute', bottom: '4.5rem', right: 0,
-          width: 'calc(100vw - 3rem)', maxWidth: 340, height: 420, background: '#131720',
-          border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16,
-          boxShadow: '0 12px 40px rgba(0,0,0,0.6)',
+          width: 'calc(100vw - 3rem)', maxWidth: 360, height: 440, backgroundColor: '#FFFFFF',
+          border: '1px solid #E5E7EB', borderRadius: 16,
+          boxShadow: '0 20px 48px rgba(15, 23, 42, 0.15)',
           display: 'flex', flexDirection: 'column', overflow: 'hidden',
-          animation: 'fadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
+          animation: 'fadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)', color: '#0F172A'
         }}>
           {/* Header */}
-          <div style={{ background: 'linear-gradient(135deg, #f0a500, #ffc840)', padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ backgroundColor: '#0F172A', color: '#FFFFFF', padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div style={{ background: '#fff', width: 34, height: 34, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>🤖</div>
+              <div style={{ backgroundColor: '#1E293B', color: '#FFFFFF', width: 34, height: 34, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', fontWeight: 700 }}>🤖</div>
               <div>
-                <p style={{ color: '#000', fontWeight: 800, margin: 0, fontSize: '0.95rem' }}>
+                <p style={{ color: '#FFFFFF', fontWeight: 700, margin: 0, fontSize: '0.9rem' }}>
                   {lang === 'kn' ? 'ಎಸ್.ಎನ್ ಕ್ರೇನ್ ಸಹಾಯಕ' : 'S.N Crane Assistant'}
                 </p>
-                <p style={{ color: 'rgba(0,0,0,0.7)', margin: 0, fontSize: '0.75rem', fontWeight: 600 }}>
+                <p style={{ color: '#94A3B8', margin: 0, fontSize: '0.7rem', fontWeight: 600 }}>
                   {lang === 'kn' ? 'ಆನ್‌ಲೈನ್' : 'Online'}
                 </p>
               </div>
             </div>
-            <button onClick={() => setOpen(false)} style={{ background: 'none', border: 'none', color: '#000', fontSize: '1.8rem', cursor: 'pointer', padding: 0, lineHeight: 1 }}>&times;</button>
+            <button onClick={() => setOpen(false)} style={{ background: 'none', border: 'none', color: '#FFFFFF', fontSize: '1.5rem', cursor: 'pointer', padding: 0, lineHeight: 1, minHeight: 32 }}>&times;</button>
           </div>
 
           {/* Chat Body */}
-          <div style={{ flex: 1, overflowY: 'auto', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+          <div style={{ flex: 1, overflowY: 'auto', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', backgroundColor: '#F8FAFC' }}>
             {messages.map((m, i) => (
               <div key={i} style={{ alignSelf: m.sender === 'user' ? 'flex-end' : 'flex-start', maxWidth: '85%' }}>
                 <div style={{
-                  background: m.sender === 'user' ? '#f0a500' : 'rgba(255,255,255,0.05)',
-                  color: m.sender === 'user' ? '#000' : '#e2e8f0',
+                  backgroundColor: m.sender === 'user' ? '#0F172A' : '#FFFFFF',
+                  color: m.sender === 'user' ? '#FFFFFF' : '#0F172A',
                   padding: '10px 14px', borderRadius: 14,
                   borderBottomRightRadius: m.sender === 'user' ? 4 : 14,
                   borderBottomLeftRadius: m.sender === 'ai' ? 4 : 14,
                   fontSize: '0.88rem', lineHeight: 1.5,
-                  wordBreak: 'break-word', whiteSpace: 'pre-wrap'
+                  fontWeight: m.sender === 'user' ? 600 : 400,
+                  wordBreak: 'break-word', whiteSpace: 'pre-wrap',
+                  border: m.sender === 'ai' ? '1px solid #E5E7EB' : 'none',
+                  boxShadow: m.sender === 'ai' ? '0 1px 2px rgba(0,0,0,0.03)' : 'none'
                 }}>
                   {m.text}
                 </div>
@@ -185,15 +185,15 @@ export default function AIChatbot() {
             <div ref={bottomRef} />
           </div>
 
-          {/* Input */}
-          <form onSubmit={send} style={{ display: 'flex', padding: '0.8rem', borderTop: '1px solid rgba(255,255,255,0.05)', background: '#0a0c10', alignItems: 'center' }}>
+          {/* Input Form */}
+          <form onSubmit={send} style={{ display: 'flex', padding: '0.75rem 0.85rem', borderTop: '1px solid #E5E7EB', backgroundColor: '#FFFFFF', alignItems: 'center' }}>
             <button type="button" onClick={startListening} title={lang === 'kn' ? 'ಧ್ವನಿ ಹುಡುಕಾಟ' : 'Voice Search'} style={{
-              background: isListening ? '#ef4444' : 'rgba(255,255,255,0.08)',
-              color: '#fff', border: 'none', borderRadius: '50%', width: 34, height: 34,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', marginRight: '10px',
-              transition: 'background 0.3s, transform 0.2s', transform: isListening ? 'scale(1.1)' : 'scale(1)'
+              backgroundColor: isListening ? '#EF4444' : '#F1F5F9',
+              color: isListening ? '#FFFFFF' : '#475569', border: 'none', borderRadius: '50%', width: 34, height: 34,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', marginRight: '8px', minHeight: 34,
+              transition: 'background 0.2s, transform 0.2s', transform: isListening ? 'scale(1.1)' : 'scale(1)'
             }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
                 <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
                 <line x1="12" y1="19" x2="12" y2="22"></line>
@@ -216,14 +216,14 @@ export default function AIChatbot() {
               rows={1}
               placeholder={isListening ? (lang === 'kn' ? 'ಕೇಳುತ್ತಿದ್ದೇನೆ...' : 'Listening...') : (lang === 'kn' ? 'ಪ್ರಶ್ನೆ ಕೇಳಿ...' : 'Ask a question...')}
               style={{ 
-                flex: 1, background: 'transparent', border: 'none', color: '#fff', 
-                outline: 'none', fontSize: '0.95rem', resize: 'none', 
-                fontFamily: 'inherit', padding: '0', margin: '0 8px 0 0',
+                flex: 1, backgroundColor: 'transparent', border: 'none', color: '#0F172A', 
+                outline: 'none', fontSize: '16px', resize: 'none', 
+                padding: '0', margin: '0 8px 0 0',
                 height: '22px', lineHeight: '22px', overflowY: 'auto',
                 wordBreak: 'break-word'
               }}
             />
-            <button type="submit" style={{ background: 'none', border: 'none', color: '#f0a500', cursor: 'pointer', fontWeight: 700, padding: '0 8px' }}>
+            <button type="submit" style={{ background: 'none', border: 'none', color: '#0F172A', cursor: 'pointer', fontWeight: 700, padding: '0 6px', fontSize: '0.85rem', minHeight: 34 }}>
               {lang === 'kn' ? 'ಕಳುಹಿಸಿ' : 'Send'}
             </button>
           </form>
@@ -235,19 +235,21 @@ export default function AIChatbot() {
         onClick={() => setOpen(!open)}
         aria-label="Open AI Chat"
         style={{
-          width: 56, height: 56, borderRadius: '50%',
-          background: '#f0a500', color: '#000', border: 'none',
+          width: 52, height: 52, borderRadius: '50%',
+          backgroundColor: '#0F172A', color: '#FFFFFF', border: 'none',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          boxShadow: '0 8px 24px rgba(240,165,0,0.4)', cursor: 'pointer',
-          transition: 'transform 0.2s'
+          boxShadow: '0 6px 20px rgba(15,23,42,0.2)', cursor: 'pointer',
+          transition: 'transform 0.2s ease', minHeight: 52
         }}
-        onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.08)'}
+        onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
         onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
       >
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
         </svg>
       </button>
     </div>
   )
 }
+
+

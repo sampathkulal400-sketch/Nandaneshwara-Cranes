@@ -28,7 +28,7 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div style={{ background: '#07090e', color: '#d8dce8', overflowX: 'hidden' }}>
+      <div style={{ background: '#FFFFFF', color: '#0F172A', overflowX: 'hidden' }}>
         <SplashScreen />
         <Navbar />
         <Hero />

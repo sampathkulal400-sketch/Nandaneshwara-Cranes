@@ -12,66 +12,65 @@ export default function Navbar() {
     { label: t('nav_contact'), href: '#contact'  },
   ]
 
-  // 100% solid background for max compatibility on all phones
-  const BG = '#0a0c10' 
-
   return (
-    <nav style={{
+    <header style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-      background: BG,                              
-      borderBottom: '1px solid rgba(255,255,255,0.07)',
-      // Removed backdrop-filter to ensure it works properly on EVERY mobile phone
+      backgroundColor: 'rgba(255, 255, 255, 0.92)',
+      backdropFilter: 'blur(12px)',
+      WebkitBackdropFilter: 'blur(12px)',
+      borderBottom: '1px solid #E5E7EB',
     }}>
       <div style={{
         maxWidth: 1200, margin: '0 auto',
-        padding: '0.6rem 1rem',                   // Even smaller padding for compact look
+        padding: '0.85rem 1.25rem',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
-        {/* Logo */}
+        {/* Brand Logo */}
         <a href="#home" style={{ textDecoration: 'none' }} onClick={() => setOpen(false)}>
-          <p className="font-display gold-text" style={{
-            margin: 0, fontWeight: 900, fontSize: '1.1rem', // Smaller logo text
-            letterSpacing: '-0.01em', lineHeight: 1.1,
-          }}>S.N Crane</p>
-          <p style={{
-            color: '#8b95a5', fontSize: '0.55rem',
-            textTransform: 'uppercase', letterSpacing: '0.14em',
-            marginTop: 1,
-          }}>
-            Service
-          </p>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <span style={{
+              fontWeight: 800, fontSize: '1.2rem',
+              letterSpacing: '-0.01em', color: '#0F172A', lineHeight: 1.15
+            }}>
+              S.N Crane Service
+            </span>
+            <span style={{
+              fontSize: '0.72rem', color: '#64748B', fontWeight: 600,
+              textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: 2
+            }}>
+              Puttur
+            </span>
+          </div>
         </a>
 
-        {/* Desktop Links */}
-        <div className="hidden md:flex" style={{ gap: '1.8rem', alignItems: 'center' }}>
+        {/* Desktop Links & Actions */}
+        <div className="hidden md:flex" style={{ gap: '2rem', alignItems: 'center' }}>
           {LINKS.map(l => (
             <a key={l.href} href={l.href} style={{
-              color: '#e2e8f0', textDecoration: 'none',
-              fontSize: '0.88rem', fontWeight: 500,
-              transition: 'color 0.2s ease',
+              color: '#334155', textDecoration: 'none',
+              fontSize: '0.9rem', fontWeight: 500,
+              transition: 'color 0.15s ease',
             }}
-            onMouseEnter={e => e.target.style.color = '#f0a500'}
-            onMouseLeave={e => e.target.style.color = '#e2e8f0'}>
+            onMouseEnter={e => e.target.style.color = '#0F172A'}
+            onMouseLeave={e => e.target.style.color = '#334155'}>
               {l.label}
             </a>
           ))}
-          <button onClick={() => window.dispatchEvent(new Event('openContactModal'))} style={{
-            background: 'linear-gradient(135deg, #f0a500, #ffc840)',
-            color: '#000', fontWeight: 700, padding: '8px 18px', border: 'none',
-            borderRadius: 50, textDecoration: 'none', fontSize: '0.85rem', cursor: 'pointer',
-            boxShadow: '0 4px 14px rgba(240,165,0,0.3)',
-          }}>
-            {t('call_now')}
-          </button>
           <button 
             onClick={() => setLang(lang === 'en' ? 'kn' : 'en')}
+            className="btn-secondary"
             style={{ 
-              background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', 
-              color: '#fff', padding: '4px 8px', borderRadius: 6, cursor: 'pointer',
-              fontSize: '0.75rem', fontWeight: 'bold'
+              fontSize: '0.8rem', padding: '6px 14px', minHeight: 38
             }}
           >
             {lang === 'en' ? 'ಕನ್ನಡ' : 'ENG'}
+          </button>
+          <button 
+            onClick={() => window.dispatchEvent(new Event('openContactModal'))} 
+            className="btn-primary"
+            style={{ fontSize: '0.85rem', padding: '8px 20px', minHeight: 40 }}
+          >
+            {t('call_now')}
           </button>
         </div>
 
@@ -79,20 +78,19 @@ export default function Navbar() {
         <div className="md:hidden" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <button 
             onClick={() => setLang(lang === 'en' ? 'kn' : 'en')}
+            className="btn-secondary"
             style={{ 
-              background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', 
-              color: '#fff', padding: '4px 8px', borderRadius: 4, cursor: 'pointer',
-              fontSize: '0.7rem', fontWeight: 'bold'
+              fontSize: '0.75rem', padding: '4px 10px', minHeight: 34
             }}
           >
             {lang === 'en' ? 'ಕನ್ನಡ' : 'ENG'}
           </button>
           <button onClick={() => setOpen(!open)} style={{
-            background: 'none', border: 'none', color: '#e2e8f0',
+            background: 'none', border: 'none', color: '#0F172A',
             cursor: 'pointer', padding: '0.4rem',
-            minHeight: 0,
+            minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center'
           }}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               {open ? (
                 <path d="M18 6L6 18M6 6l12 12" />
               ) : (
@@ -103,30 +101,36 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown — 100% solid hex color */}
+      {/* Mobile Menu Dropdown */}
       <div className="md:hidden" style={{
-        background: '#0a0c10',         
+        backgroundColor: '#FFFFFF',
         overflow: 'hidden',
-        transition: 'max-height 0.3s ease',
-        maxHeight: open ? 240 : 0,
-        borderBottom: open ? '1px solid rgba(255,255,255,0.07)' : 'none',
+        transition: 'max-height 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+        maxHeight: open ? 260 : 0,
+        borderBottom: open ? '1px solid #E5E7EB' : 'none',
       }}>
-        <div style={{ display: 'flex', flexDirection: 'column', padding: '0 1.25rem 0.5rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', padding: '0.5rem 1.25rem 1.25rem' }}>
           {LINKS.map(l => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} style={{
-              color: '#e2e8f0', textDecoration: 'none',
-              fontSize: '0.9rem',                 // Made text smaller as requested
-              fontWeight: 600,
-              padding: '0.65rem 0',                 
-              borderBottom: '1px solid rgba(255,255,255,0.05)',
-              minHeight: 0,
+              color: '#1E293B', textDecoration: 'none',
+              fontSize: '0.95rem', fontWeight: 500,
+              padding: '0.75rem 0',
+              borderBottom: '1px solid #F1F5F9',
+              minHeight: 44, display: 'flex', alignItems: 'center'
             }}>
               {l.label}
             </a>
           ))}
-
+          <button 
+            onClick={() => { setOpen(false); window.dispatchEvent(new Event('openContactModal')) }}
+            className="btn-primary"
+            style={{ marginTop: '1rem', width: '100%' }}
+          >
+            {t('call_now')}
+          </button>
         </div>
       </div>
-    </nav>
+    </header>
   )
 }
+

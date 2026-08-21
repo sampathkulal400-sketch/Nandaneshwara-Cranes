@@ -4,7 +4,6 @@ export default function Video() {
   const videoRef = useRef(null)
 
   useEffect(() => {
-    // Automatically pause video if user scrolls away
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach(entry => {
@@ -13,7 +12,7 @@ export default function Video() {
           }
         })
       },
-      { threshold: 0.2 } // Pause when less than 20% is visible
+      { threshold: 0.2 }
     )
 
     if (videoRef.current) observer.observe(videoRef.current)
@@ -21,52 +20,59 @@ export default function Video() {
   }, [])
 
   return (
-    <section id="video" className="sp" style={{ background: '#0a0c10' }}>
+    <section id="video" className="sp" style={{ backgroundColor: '#F9FAFB', color: '#0F172A', borderTop: '1px solid #E5E7EB', borderBottom: '1px solid #E5E7EB' }}>
 
       {/* Header */}
-      <div className="reveal" style={{ padding: '0 1.25rem', maxWidth: 900, margin: '0 auto 1.8rem' }}>
-        <p className="sec-label" style={{ textAlign: 'center' }}>Watch Our Equipment</p>
-        <h2 className="font-display" style={{
-          color: '#fff', fontWeight: 900, lineHeight: 1.1,
-          fontSize: 'clamp(1.8rem, 6vw, 2.8rem)', marginBottom: 0,
+      <div className="reveal" style={{ padding: '0 1.25rem', maxWidth: 900, margin: '0 auto 2.5rem' }}>
+        <span style={{
+          fontSize: '0.78rem', fontWeight: 600,
+          letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: '#64748B', marginBottom: '0.75rem', display: 'block',
           textAlign: 'center'
         }}>
-          See Our <span className="gold-text">Cranes at Work</span>
+          WATCH OUR EQUIPMENT
+        </span>
+        <h2 style={{
+          color: '#0F172A', fontWeight: 800, lineHeight: 1.2,
+          fontSize: 'clamp(1.75rem, 4vw, 2.6rem)', marginBottom: 0,
+          textAlign: 'center', letterSpacing: '-0.02em'
+        }}>
+          See Our Cranes at Work
         </h2>
       </div>
 
-      {/* Video wrapper - Premium look */}
+      {/* Video Wrapper */}
       <div className="reveal d1" style={{
         display: 'flex',
         justifyContent: 'center',
-        padding: '0 1rem', // Slight padding on mobile so it doesn't touch the very edge
+        padding: '0 1rem',
       }}>
         <div style={{
-          maxWidth: 600, // Better size for portrait videos
-          borderRadius: 20, // Nice rounded corners everywhere
+          maxWidth: 620,
+          borderRadius: 16,
           overflow: 'hidden',
-          border: '1px solid rgba(240,165,0,0.25)', // Gold border
-          boxShadow: '0 15px 40px rgba(0,0,0,0.6), 0 0 20px rgba(240,165,0,0.1)', // Premium glow
+          border: '1px solid #E5E7EB',
+          boxShadow: '0 8px 30px rgba(15, 23, 42, 0.06)',
           lineHeight: 0,
-          display: 'inline-flex', // Shrinks exactly to the video size so there are NO black bars
-          background: 'transparent',
+          display: 'inline-flex',
+          backgroundColor: '#0F172A',
         }}>
           <video
             ref={videoRef}
             src="/crane-video.mp4"
             controls
-            controlsList="nodownload noplaybackrate" // Disables download and playback speed options
-            disablePictureInPicture // Disables picture in picture option
-            onContextMenu={(e) => e.preventDefault()} // Disables right-click to download
+            controlsList="nodownload noplaybackrate"
+            disablePictureInPicture
+            onContextMenu={(e) => e.preventDefault()}
             playsInline
             preload="metadata"
             style={{
-              maxHeight: '72vh', // Fits perfectly on screen without scrolling
+              maxHeight: '70vh',
               maxWidth: '100%',
-              width: 'auto', // Lets the video dictate the width naturally
+              width: 'auto',
               height: 'auto',
               display: 'block',
-              borderRadius: 20,
+              borderRadius: 16,
             }}
           >
             Your browser does not support video.
@@ -76,8 +82,8 @@ export default function Video() {
 
       {/* Caption */}
       <p className="reveal d2" style={{
-        color: '#8b95a5', fontSize: '.85rem',
-        textAlign: 'center', marginTop: '1.2rem',
+        color: '#64748B', fontSize: '0.875rem',
+        textAlign: 'center', marginTop: '1.5rem',
         padding: '0 1.25rem', lineHeight: 1.6,
         fontWeight: 500
       }}>
@@ -87,3 +93,5 @@ export default function Video() {
     </section>
   )
 }
+
+

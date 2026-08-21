@@ -4,27 +4,28 @@ export default function Footer() {
   const { t } = useLanguage()
   return (
     <footer style={{
-      background:'#060810',
-      borderTop:'1px solid rgba(240,165,0,.08)',
-      padding:'2rem 1.4rem 7rem',     /* 7rem clears mobile CTA bar */
+      backgroundColor: '#0F172A',
+      color: '#F8FAFC',
+      borderTop: '1px solid #1E293B',
+      padding: '3rem 1.4rem 7.5rem',
     }}
-    className="md:pb-10">
+    className="md:pb-12">
       <div style={{
-        maxWidth:1080, margin:'0 auto',
-        display:'flex', flexWrap:'wrap',
-        alignItems:'center', justifyContent:'space-between',
-        gap:'1.2rem',
+        maxWidth: 1120, margin: '0 auto',
+        display: 'flex', flexWrap: 'wrap',
+        alignItems: 'center', justifyContent: 'space-between',
+        gap: '1.5rem',
       }}>
         <div>
-          <p className="font-display" style={{ color:'#f0a500', fontWeight:900, fontSize:'.98rem', marginBottom:4 }}>
+          <span style={{ color: '#FFFFFF', fontWeight: 800, fontSize: '1.15rem', display: 'block', letterSpacing: '-0.01em' }}>
             S.N Crane Service
-          </p>
-          <p style={{ color:'#6b7585', fontSize:'.72rem', textTransform:'uppercase', letterSpacing:'.08em' }}>
-            Puttur
+          </span>
+          <p style={{ color: '#94A3B8', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: 3 }}>
+            Puttur &amp; Surrounding Regions
           </p>
         </div>
 
-        <nav style={{ display:'flex', flexWrap:'wrap', gap:'1.2rem' }}>
+        <nav style={{ display: 'flex', flexWrap: 'wrap', gap: '1.75rem' }}>
           {[
             ['#about', t('nav_about')],
             ['#fleet', t('nav_fleet')],
@@ -32,23 +33,29 @@ export default function Footer() {
             ['#contact', t('nav_contact')]
           ].map(([h,l]) => (
             <a key={h} href={h}
-              style={{ color:'#6b7585', textDecoration:'none', fontSize:'.8rem', transition:'color .2s' }}
-              onMouseEnter={e=>e.target.style.color='#f0a500'}
-              onMouseLeave={e=>e.target.style.color='#6b7585'}>
+              style={{
+                color: '#CBD5E1', textDecoration: 'none',
+                fontSize: '0.875rem', fontWeight: 500,
+                transition: 'color 0.15s ease'
+              }}
+              onMouseEnter={e => e.target.style.color = '#FFFFFF'}
+              onMouseLeave={e => e.target.style.color = '#CBD5E1'}>
               {l}
             </a>
           ))}
         </nav>
 
-        <div style={{ textAlign: 'center', width: '100%', marginTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '1rem' }}>
-          <p style={{ color:'#6b7585', fontSize:'.72rem' }}>
-            © {new Date().getFullYear()} S.N Crane Service Puttur
+        <div style={{ textAlign: 'center', width: '100%', marginTop: '1rem', borderTop: '1px solid #1E293B', paddingTop: '1.5rem' }}>
+          <p style={{ color: '#94A3B8', fontSize: '0.8rem' }}>
+            © {new Date().getFullYear()} S.N Crane Service Puttur. All rights reserved.
           </p>
-          <p style={{ color:'#6b7585', fontSize:'.72rem', marginTop: 4 }}>
-            Built by <a href="https://optqvo.vercel.app/" target="_blank" rel="noreferrer" style={{ color: '#f0a500', textDecoration: 'none', fontWeight: 600 }}>Optqvo</a>
+          <p style={{ color: '#64748B', fontSize: '0.8rem', marginTop: 4 }}>
+            Built by <a href="https://optqvo.vercel.app/" target="_blank" rel="noreferrer" style={{ color: '#94A3B8', textDecoration: 'none', fontWeight: 600 }}>Optqvo</a>
           </p>
         </div>
       </div>
     </footer>
   )
 }
+
+
