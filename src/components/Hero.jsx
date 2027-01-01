@@ -1,61 +1,50 @@
-import { useState, useEffect } from 'react'
 import { useLanguage } from '../LanguageContext'
 
-const SLIDES = [
-  { src: '/images/crane1.jpg', alt: 'S.N Crane Service lifting' },
-  { src: '/images/crane3.jpg', alt: 'S.N Crane fleet' },
-  { src: '/images/crane4.jpg', alt: 'S.N Cranes at work' },
-]
-
 export default function Hero() {
-  const [cur, setCur] = useState(0)
   const { t } = useLanguage()
 
-  useEffect(() => {
-    const timer = setInterval(() => setCur(c => (c + 1) % SLIDES.length), 5500)
-    return () => clearInterval(timer)
-  }, [])
-
   return (
-    <section id="home" style={{
+    <section id="home" className="hero-section" style={{
       backgroundColor: '#FFFFFF',
-      padding: '7rem 1.25rem 4rem',
+      padding: '7rem clamp(1.25rem, 4vw, 4.5rem) 2rem',
       position: 'relative',
       overflow: 'hidden',
-      minHeight: 'clamp(580px, 88vh, 880px)',
+      minHeight: 'clamp(580px, 82vh, 840px)',
       display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
       alignItems: 'center'
     }}>
       <div style={{
         maxWidth: 1400, margin: '0 auto', width: '100%',
-        display: 'grid', gridTemplateColumns: '1fr',
-        gap: '3.5rem', alignItems: 'center'
-      }} className="lg:grid-cols-12">
+        alignItems: 'center'
+      }} className="hero-grid">
         
         {/* Text Content Column */}
-        <div className="afu lg:col-span-6" style={{ zIndex: 2 }}>
+        <div className="hero-copy" style={{ zIndex: 2 }}>
           {/* Badge */}
           <div className="badge-subtle" style={{ marginBottom: '1.5rem' }}>
-            <span>📍 {t('hero_badge')}</span>
+            <span>{t('hero_badge')}</span>
           </div>
 
           <h1 style={{
             fontSize: 'clamp(2.6rem, 5.5vw, 4.4rem)',
-            fontWeight: 800, lineHeight: 1.12, margin: 0,
-            color: '#0F172A', letterSpacing: '-0.025em'
+            fontWeight: 700, lineHeight: 1.02, margin: 0,
+            color: '#0F172A', letterSpacing: '-0.045em'
           }}>
-            {t('hero_title_1')} {t('hero_title_2')}
+            <span style={{ display: 'block' }}>{t('hero_title_1')}</span>
+            <span style={{ display: 'block', color: '#2563EB' }}>{t('hero_title_2')}</span>
           </h1>
 
           <p style={{
             fontSize: 'clamp(1.05rem, 2vw, 1.2rem)',
-            color: '#4B5563', marginTop: '1.5rem', marginBottom: '2.5rem',
-            maxWidth: 580, lineHeight: 1.7, fontWeight: 400
+            color: '#4B5563', marginTop: '1.35rem', marginBottom: '2rem',
+            maxWidth: 560, lineHeight: 1.7, fontWeight: 400
           }}>
             {t('hero_desc')}
           </p>
 
-          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <div className="hero-actions" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <button 
               onClick={() => window.dispatchEvent(new Event('openContactModal'))} 
               className="btn-primary"
@@ -66,62 +55,43 @@ export default function Hero() {
               </svg>
               {t('call_whatsapp')}
             </button>
-            <a href="#fleet" className="btn-secondary" style={{ padding: '12px 26px', fontSize: '0.95rem' }}>
+            <a href="/cranes" className="btn-secondary" style={{ padding: '12px 26px', fontSize: '0.95rem' }}>
               {t('nav_fleet')}
             </a>
           </div>
+          <a className="hero-phone-link" href="tel:+917259871285">Call +91 72598 71285</a>
         </div>
 
         {/* Image Showcase Column */}
-        <div className="afu a2 lg:col-span-6" style={{ position: 'relative' }}>
+        <div className="hero-image" style={{ position: 'relative' }}>
           <div style={{
             position: 'relative',
-            borderRadius: 18,
+            borderRadius: 6,
             overflow: 'hidden',
             border: '1px solid #E5E7EB',
-            backgroundColor: '#F8FAFC',
-            boxShadow: '0 16px 40px rgba(15, 23, 42, 0.08)',
-            aspectRatio: '16/11',
+            backgroundColor: '#F1F5F9',
+            boxShadow: '0 18px 40px rgba(15, 23, 42, 0.1)',
+            aspectRatio: '1.35/1',
             width: '100%'
           }}>
-            {SLIDES.map((s, i) => (
-              <div key={s.src} style={{
-                position: 'absolute', inset: 0,
-                opacity: i === cur ? 1 : 0,
-                transition: 'opacity 1s ease-in-out',
-              }}>
-                <img src={s.src} alt={s.alt} style={{
-                  width: '100%', height: '100%', objectFit: 'cover'
-                }} />
-              </div>
-            ))}
-
-            {/* Slide dots */}
-            <div style={{
-              position: 'absolute', bottom: '1.25rem', right: '1.25rem', zIndex: 10,
-              display: 'flex', gap: 6, backgroundColor: 'rgba(255,255,255,0.88)',
-              backdropFilter: 'blur(8px)', padding: '6px 14px', borderRadius: 9999,
-              border: '1px solid rgba(229,231,235,0.8)'
-            }}>
-              {SLIDES.map((_, i) => (
-                <button key={i} onClick={() => setCur(i)} aria-label={`Image ${i + 1}`}
-                  style={{
-                    border: 'none', cursor: 'pointer', padding: 0,
-                    background: 'transparent', minHeight: 0, height: 8,
-                    display: 'flex', alignItems: 'center'
-                  }}>
-                  <div style={{
-                    borderRadius: 50,
-                    transition: 'all 0.3s ease',
-                    width: i === cur ? 22 : 7, height: 7,
-                    backgroundColor: i === cur ? '#0F172A' : '#94A3B8',
-                  }} />
-                </button>
-              ))}
-            </div>
+            <img src="/images/crane1.jpg" alt="S.N Crane Service crane at work" style={{
+              position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'
+            }} />
           </div>
         </div>
 
+      </div>
+      <div className="hero-stats" style={{ maxWidth: 1400, margin: 'clamp(2.5rem, 5vw, 4.5rem) auto 0', width: '100%', display: 'grid', borderTop: '1px solid #E5E7EB', paddingTop: '1.5rem', gap: '1.25rem' }}>
+        {[
+          { value: '7', label: t('stat_cranes') },
+          { value: '10+', label: t('stat_years') },
+          { value: '24/7', label: t('hero_availability') },
+        ].map((stat) => (
+          <div key={stat.label} style={{ borderLeft: '2px solid #2563EB', paddingLeft: '1rem' }}>
+            <div style={{ color: '#0F172A', fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.35rem, 2.2vw, 1.75rem)', fontWeight: 700, lineHeight: 1.1 }}>{stat.value}</div>
+            <div style={{ color: '#64748B', fontSize: '0.85rem', marginTop: '0.35rem' }}>{stat.label}</div>
+          </div>
+        ))}
       </div>
     </section>
   )

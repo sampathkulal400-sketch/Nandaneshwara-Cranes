@@ -63,7 +63,7 @@ export default function Contact() {
           </p>
         </div>
 
-        <div style={{ display: 'grid', gap: '2rem', gridTemplateColumns: '1fr' }} className="lg:grid-cols-2">
+        <div className="contact-grid">
 
           {/* Left — Phone numbers & Service Area */}
           <div className="reveal" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -79,7 +79,7 @@ export default function Contact() {
                 { num: '94813 79134', val: '9481379134' },
                 { num: '99026 48298', val: '9902648298' },
               ].map((owner, i) => (
-                <div key={i} style={{
+                <div key={i} className="contact-phone-row" style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                   padding: '12px 16px', backgroundColor: '#F8FAFC', color: '#0F172A',
                   borderRadius: 12, border: '1px solid #E5E7EB',
@@ -91,7 +91,7 @@ export default function Contact() {
                     +91 {owner.num}
                   </span>
 
-                  <div style={{ display: 'flex', gap: 8 }}>
+                  <div className="contact-phone-actions" style={{ display: 'flex', gap: 8 }}>
                     {/* Call Button */}
                     <a href={`tel:+91${owner.val}`} title="Call" className="btn-primary" style={{
                       padding: '6px 14px', minHeight: 38, fontSize: '0.825rem'

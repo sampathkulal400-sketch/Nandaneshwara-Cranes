@@ -5,9 +5,9 @@ export default function WaFab() {
        style={{
          position: 'fixed', bottom: '1.5rem', right: '1.5rem', zIndex: 50,
          width: 56, height: 56, borderRadius: '50%', border: 'none',
-         backgroundColor: '#CCFF00', color: '#0B0B0C',
+         backgroundColor: '#2563EB', color: '#FFFFFF',
          display: 'flex', alignItems: 'center', justifyContent: 'center',
-         boxShadow: '0 8px 24px rgba(204,255,0,0.3)', cursor: 'pointer',
+         boxShadow: '0 8px 24px rgba(37,99,235,0.3)', cursor: 'pointer',
          transition: 'transform .2s ease', minHeight: 56,
        }}
        onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.08)'}

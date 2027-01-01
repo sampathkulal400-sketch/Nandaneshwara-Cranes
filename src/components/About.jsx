@@ -85,7 +85,7 @@ export default function About() {
                 boxShadow: '0 1px 2px rgba(0,0,0,0.02)'
               }}>
                 <span style={{
-                  color: '#059669', backgroundColor: '#ECFDF5',
+                  color: '#2563EB', backgroundColor: '#EFF6FF',
                   width: 24, height: 24, borderRadius: '50%',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: '0.75rem', fontWeight: 700, flexShrink: 0

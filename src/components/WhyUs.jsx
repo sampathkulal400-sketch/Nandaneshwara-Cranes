@@ -10,7 +10,7 @@ export default function WhyUs() {
     <section id="why" className="py-24 px-[8vw] bg-[#12151c]">
       {/* Header */}
       <div className="text-center max-w-xl mx-auto mb-14">
-        <span className="text-[#f5a800] text-xs font-bold tracking-[0.15em] uppercase">Our Commitment</span>
+        <span className="text-[#2563EB] text-xs font-bold tracking-[0.15em] uppercase">Our Commitment</span>
         <h2 className="reveal font-outfit font-black text-white mt-2 leading-tight" style={{ fontSize: 'clamp(1.8rem,4vw,2.6rem)' }}>
           Why Choose <span className="gold-text">S.N Crane Service?</span>
         </h2>
@@ -20,7 +20,7 @@ export default function WhyUs() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {cards.map((c, i) => (
           <div key={c.title}
-            className={`reveal reveal-delay-${i + 1} group bg-[#1a1f2e] border border-white/5 rounded-2xl p-7 text-center hover:-translate-y-2 hover:border-[#f5a800]/30 transition-all duration-300`}>
+            className={`reveal reveal-delay-${i + 1} group bg-[#1a1f2e] border border-white/5 rounded-2xl p-7 text-center hover:-translate-y-2 hover:border-[#2563EB]/30 transition-all duration-300`}>
             <div className="text-4xl mb-4">{c.icon}</div>
             <h4 className="font-outfit font-bold text-white text-base mb-2">{c.title}</h4>
             <p className="text-[#8a93a8] text-sm leading-relaxed">{c.desc}</p>

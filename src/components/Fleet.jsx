@@ -13,39 +13,26 @@ export default function Fleet() {
 
   return (
     <section id="fleet" className="sp" style={{ backgroundColor: '#FFFFFF', color: '#0F172A' }}>
-      <div style={{ maxWidth: 1400, margin: '0 auto' }}>
+      <div className="fleet-content">
         
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-          <span className="reveal" style={{
-            fontSize: '0.78rem', fontWeight: 600,
-            letterSpacing: '0.12em', textTransform: 'uppercase',
-            color: '#64748B', marginBottom: '0.75rem', display: 'block'
-          }}>
+        <div className="fleet-intro">
+          <span className="fleet-eyebrow reveal">
             {t('fleet_label')}
           </span>
 
-          <h2 className="reveal d1" style={{
-            color: '#0F172A', fontWeight: 800,
-            fontSize: 'clamp(1.75rem, 4vw, 2.6rem)', lineHeight: 1.2,
-            marginBottom: '1rem', letterSpacing: '-0.02em'
-          }}>
-            {t('fleet_title_1')} {t('fleet_title_2')}
+          <h2 className="fleet-title reveal d1">
+            <span className="fleet-title-first">{t('fleet_title_1')}</span>{' '}
+            <span className="fleet-title-second">{t('fleet_title_2')}</span>
           </h2>
 
-          <p className="reveal d2" style={{
-            color: '#4B5563', maxWidth: 560, margin: '0 auto', fontSize: '1.025rem',
-            lineHeight: 1.7, fontWeight: 400
-          }}>
+          <p className="fleet-description reveal d2">
             {t('fleet_desc')}
           </p>
         </div>
 
         {/* Crane Variations — Clean Cards */}
-        <div className="reveal d3" style={{
-          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '1.25rem', marginBottom: '3.5rem',
-        }}>
+        <div className="fleet-variants-grid reveal d3">
           {[
             { t: t('fleet_v1_title'), d: t('fleet_v1_desc'), tag: '15 TON CAPACITY' },
             { t: t('fleet_v2_title'), d: t('fleet_v2_desc'), tag: '12 TON CAPACITY' },
@@ -83,54 +70,27 @@ export default function Fleet() {
           ))}
         </div>
 
-        {/* Mobile Grid */}
-        <div className="md:hidden" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          {IMGS.map((img, i) => (
-            <div key={img.src} className={`reveal d${(i % 3) + 1}`}
-              style={{
-                borderRadius: 12, overflow: 'hidden', backgroundColor: '#F8FAFC',
-                border: '1px solid #E5E7EB'
-              }}>
-              <img src={img.src} alt={img.alt} loading={i > 1 ? 'lazy' : 'eager'} className="full-img" />
-            </div>
-          ))}
-        </div>
-
-        {/* Desktop Grid */}
-        <div className="hidden md:grid" style={{
-          gridTemplateColumns: 'repeat(3, 1fr)',
-          gridTemplateRows: 'auto auto',
-          gap: '1.25rem',
-        }}>
+        <div className="fleet-gallery-grid">
           {IMGS.map((img, i) => {
-            const isFull = i === 4;
-            const isWide = i === 0 || i === 3;
             return (
-              <div key={img.src} className={`reveal d${(i % 3) + 1}`}
-                style={{
-                  borderRadius: 12, overflow: 'hidden', backgroundColor: '#F8FAFC',
-                  border: '1px solid #E5E7EB',
-                  gridColumn: isFull ? 'span 3' : (isWide ? 'span 2' : 'span 1'),
-                  aspectRatio: isFull ? '21/9' : (isWide ? '16/9' : '4/5'),
-                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.transform = 'translateY(-2px)'
-                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(15,23,42,0.08)'
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.transform = 'none'
-                  e.currentTarget.style.boxShadow = 'none'
-                }}>
-                <img src={img.src} alt={img.alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <div
+                key={img.src}
+                className={`fleet-gallery-card${img.src === '/images/crane3.jpg' ? ' mobile-only-photo' : ''} reveal d${(i % 3) + 1}`}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  className="fleet-gallery-image"
+                />
               </div>
             )
           })}
         </div>
 
         {/* Call to Action */}
-        <div className="reveal d3" style={{ textAlign: 'center', marginTop: '3rem' }}>
-          <a href="#contact" className="btn-primary" style={{ fontSize: '0.9rem', padding: '12px 28px' }}>
+        <div className="fleet-cta reveal d3">
+          <a href="/contact" className="btn-primary" style={{ fontSize: '0.9rem', padding: '12px 28px' }}>
             {t('book_crane')}
           </a>
         </div>

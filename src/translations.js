@@ -10,6 +10,7 @@ export const translations = {
     hero_title_1: 'S.N Crane',
     hero_title_2: 'Service',
     hero_desc: 'Crane service in Puttur. Available 24 hours. We have 7 cranes and more than 10 years of experience.',
+    hero_availability: 'Available day and night',
     
     about_label: 'About Us',
     about_title_1: 'Local Crane Service',
@@ -85,6 +86,7 @@ export const translations = {
     hero_title_1: 'ಎಸ್.ಎನ್ ಕ್ರೇನ್',
     hero_title_2: 'ಸೇವೆ',
     hero_desc: 'ಪುತ್ತೂರಿನಲ್ಲಿ ಕ್ರೇನ್ ಸೇವೆ. 24 ಗಂಟೆ ಲಭ್ಯವಿದೆ. ನಮ್ಮ ಬಳಿ 7 ಕ್ರೇನ್‌ಗಳಿವೆ ಮತ್ತು 10 ವರ್ಷಗಳಿಗಿಂತ ಹೆಚ್ಚು ಅನುಭವವಿದೆ.',
+    hero_availability: 'ಹಗಲು ರಾತ್ರಿ ಲಭ್ಯ',
     
     about_label: 'ನಮ್ಮ ಬಗ್ಗೆ',
     about_title_1: 'ಸ್ಥಳೀಯ ಕ್ರೇನ್ ಸೇವೆ',

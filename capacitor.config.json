@@ -1,7 +1,7 @@
 {
   "appId": "com.sncrane.puttur",
   "appName": "S.N Crane Service",
-  "webDir": "dist",
+  "webDir": "out",
   "bundledWebRuntime": false,
   "server": {
     "androidScheme": "https"
