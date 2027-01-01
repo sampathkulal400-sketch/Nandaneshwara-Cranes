@@ -27,7 +27,7 @@ export const translations = {
     trusted_sub: 'by local builders',
 
     fleet_label: 'Our Cranes',
-    fleet_title_1: 'We Have 7 Cranes — ',
+    fleet_title_1: 'We Have 7 Cranes',
     fleet_title_2: 'Ready for Work',
     fleet_desc: 'We operate a versatile fleet of 7 cranes to handle any job. All our cranes work only in Puttur and nearby areas. Call us to check if we can come to your place.',
     fleet_v1_title: 'Escorts F-15 Cranes',
@@ -103,7 +103,7 @@ export const translations = {
     trusted_sub: 'ಸ್ಥಳೀಯ ಬಿಲ್ಡರ್‌ಗಳಿಂದ',
 
     fleet_label: 'ನಮ್ಮ ಕ್ರೇನ್‌ಗಳು',
-    fleet_title_1: 'ನಮ್ಮ ಬಳಿ 7 ಕ್ರೇನ್‌ಗಳಿವೆ — ',
+    fleet_title_1: 'ನಮ್ಮ ಬಳಿ 7 ಕ್ರೇನ್‌ಗಳಿವೆ',
     fleet_title_2: 'ಕೆಲಸಕ್ಕೆ ಸಿದ್ಧ',
     fleet_desc: 'ಯಾವುದೇ ಕೆಲಸಕ್ಕಾದರೂ ನಮ್ಮಲ್ಲಿ ಬೇರೆ ಬೇರೆ 7 ಕ್ರೇನ್‌ಗಳಿವೆ. ನಮ್ಮ ಎಲ್ಲಾ ಕ್ರೇನ್‌ಗಳು ಪುತ್ತೂರು ಮತ್ತು ಹತ್ತಿರದ ಪ್ರದೇಶಗಳಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತವೆ. ನಿಮ್ಮ ಸ್ಥಳಕ್ಕೆ ಬರಬಹುದೇ ಎಂದು ಪರಿಶೀಲಿಸಲು ನಮಗೆ ಕರೆ ಮಾಡಿ.',
     fleet_v1_title: 'ಎಸ್ಕಾರ್ಡ್ಸ್ F-15 ಕ್ರೇನ್‌ಗಳು',
