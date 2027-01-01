@@ -1,11 +1,11 @@
 import { useLanguage } from '../LanguageContext'
 
 const IMGS = [
-  { src: '/images/crane1.jpg', alt: 'S.N Crane Service lifting' },
-  { src: '/images/crane3.jpg', alt: 'S.N Crane fleet' },
-  { src: '/images/crane4.jpg', alt: 'S.N Cranes lineup' },
-  { src: '/images/crane5.jpg', alt: 'S.N Crane in Puttur' },
-  { src: '/images/crane7.jpg', alt: 'S.N Crane on site' },
+  { src: '/images/crane1.webp', alt: 'S.N Crane Service lifting' },
+  { src: '/images/crane3.webp', alt: 'S.N Crane fleet' },
+  { src: '/images/crane4.webp', alt: 'S.N Cranes lineup' },
+  { src: '/images/crane5.webp', alt: 'S.N Crane in Puttur' },
+  { src: '/images/crane7.webp', alt: 'S.N Crane on site' },
 ]
 
 export default function Fleet() {
@@ -75,12 +75,12 @@ export default function Fleet() {
             return (
               <div
                 key={img.src}
-                className={`fleet-gallery-card${img.src === '/images/crane3.jpg' ? ' mobile-only-photo' : ''} reveal d${(i % 3) + 1}`}
+                className={`fleet-gallery-card${img.src === '/images/crane3.webp' ? ' mobile-only-photo' : ''} reveal d${(i % 3) + 1}`}
               >
                 <img
                   src={img.src}
                   alt={img.alt}
-                  loading={i < 2 ? 'eager' : 'lazy'}
+                  loading="lazy"
                   className="fleet-gallery-image"
                 />
               </div>

@@ -1,11 +1,11 @@
 /* Work gallery using the crane photos included in public/images. */
 
 const IMGS = [
-  { src:'/images/crane1.jpg', alt:'Crane lifting cable drum' },
-  { src:'/images/crane7.jpg', alt:'Crane on job site' },
-  { src:'/images/crane3.jpg', alt:'Multiple cranes fleet' },
-  { src:'/images/crane4.jpg', alt:'Crane fleet lineup' },
-  { src:'/images/crane5.jpg', alt:'Crane at work in Puttur' },
+  { src:'/images/crane1.webp', alt:'Crane lifting cable drum' },
+  { src:'/images/crane7.webp', alt:'Crane on job site' },
+  { src:'/images/crane3.webp', alt:'Multiple cranes fleet' },
+  { src:'/images/crane4.webp', alt:'Crane fleet lineup' },
+  { src:'/images/crane5.webp', alt:'Crane at work in Puttur' },
 ]
 
 export default function Gallery() {
@@ -27,7 +27,7 @@ export default function Gallery() {
           {IMGS.map((img, i) => (
             <div
               key={img.src}
-              className={`work-gallery-card${img.src === '/images/crane3.jpg' ? ' mobile-only-photo' : ''} reveal d${(i%3)+1}`}
+              className={`work-gallery-card${img.src === '/images/crane3.webp' ? ' mobile-only-photo' : ''} reveal d${(i%3)+1}`}
             >
               <img
                 src={img.src}

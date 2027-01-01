@@ -74,7 +74,7 @@ export default function Hero() {
             aspectRatio: '1.35/1',
             width: '100%'
           }}>
-            <img src="/images/crane1.jpg" alt="S.N Crane Service crane at work" style={{
+            <img src="/images/crane1.webp" alt="S.N Crane Service crane at work" fetchPriority="high" decoding="async" style={{
               position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'
             }} />
           </div>

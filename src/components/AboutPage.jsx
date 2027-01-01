@@ -17,7 +17,7 @@ export default function AboutPage() {
 
       <section className="about-page-story">
         <div className="about-page-photo">
-          <img src="/images/crane7.jpg" alt="S.N Crane Service supporting a building project in Puttur" />
+          <img src="/images/crane7.webp" alt="S.N Crane Service supporting a building project in Puttur" />
         </div>
         <div className="about-page-copy">
           <span className="about-eyebrow">About our company</span>

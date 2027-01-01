@@ -22,7 +22,7 @@ export default function Footer() {
       <div className="site-footer-grid">
         <div className="site-footer-brand">
           <div className="site-footer-logo">
-            <img src="/images/sn-crane-mark.png" alt="S.N Crane Service logo" />
+            <img src="/images/sn-crane-mark.webp" alt="S.N Crane Service logo" />
           </div>
           <p>{t('footer_desc')}</p>
         </div>

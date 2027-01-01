@@ -19,7 +19,7 @@ export default function Navbar() {
       <div className={`site-navbar-panel${open ? ' is-open' : ''}`}>
         <div className="site-navbar-main">
           <a className="site-navbar-brand" href="/" onClick={() => setOpen(false)}>
-            <img src="/images/sn-crane-mark.png" alt="S.N Crane Service logo" />
+            <img src="/images/sn-crane-mark.webp" alt="S.N Crane Service logo" />
           </a>
 
           <nav className="site-navbar-links" aria-label="Main navigation">

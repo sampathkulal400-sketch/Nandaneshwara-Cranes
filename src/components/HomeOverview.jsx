@@ -1,9 +1,9 @@
 import { useLanguage } from '../LanguageContext'
 
 const WORK_IMAGES = [
-  { src: '/images/crane4.jpg', alt: 'S.N Crane Service fleet in Puttur' },
-  { src: '/images/crane1.jpg', alt: 'S.N crane lifting at a Puttur work site' },
-  { src: '/images/crane7.jpg', alt: 'S.N Crane Service working at a building site' },
+  { src: '/images/crane4.webp', alt: 'S.N Crane Service fleet in Puttur' },
+  { src: '/images/crane1.webp', alt: 'S.N crane lifting at a Puttur work site' },
+  { src: '/images/crane7.webp', alt: 'S.N Crane Service working at a building site' },
 ]
 
 export default function HomeOverview() {
@@ -18,7 +18,7 @@ export default function HomeOverview() {
     <main>
       <section className="home-about-preview">
         <div className="home-about-inner">
-          <img className="home-about-photo" src="/images/crane5.jpg" alt="S.N Crane Service crane at a Puttur work site" loading="lazy" />
+          <img className="home-about-photo" src="/images/crane5.webp" alt="S.N Crane Service crane at a Puttur work site" loading="lazy" />
           <div className="home-about-copy">
             <span className="home-eyebrow">{t('about_label')}</span>
             <h2>{t('about_title_1')} {t('about_title_2')}</h2>

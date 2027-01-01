@@ -66,7 +66,7 @@ export default function Video() {
             disablePictureInPicture
             onContextMenu={(e) => e.preventDefault()}
             playsInline
-            preload="metadata"
+            preload="none"
             style={{
               maxHeight: '70vh',
               maxWidth: '100%',
