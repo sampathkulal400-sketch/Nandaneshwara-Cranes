@@ -404,7 +404,7 @@ header nav a, footer nav a {
 
 @media (max-width: 767px) {
   .hero-section {
-    padding-top: 5rem !important;
+    padding-top: calc(72px + 1.25rem) !important;
   }
 
   .hero-stats {
