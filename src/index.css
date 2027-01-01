@@ -247,13 +247,13 @@ header nav a, footer nav a {
 
 @media (max-width: 560px) {
   .site-navbar-main {
-    min-height: 72px;
+    min-height: 56px;
     padding: 0 0.8rem;
   }
 
   .site-navbar-brand img {
-    width: 110px;
-    height: 54px;
+    width: 100px;
+    height: 46px;
   }
 }
 
@@ -404,7 +404,7 @@ header nav a, footer nav a {
 
 @media (max-width: 767px) {
   .hero-section {
-    padding-top: calc(72px + 1.25rem) !important;
+    padding-top: calc(56px + 1rem) !important;
   }
 
   .hero-stats {
@@ -1123,7 +1123,7 @@ img { max-width: 100%; display: block; }
 
 /* Keep the first section of standalone pages clear of the fixed navigation. */
 main > .sp:first-child {
-  padding-top: 7rem;
+  padding-top: 4.5rem;
 }
 
 @media (min-width: 1024px) {
